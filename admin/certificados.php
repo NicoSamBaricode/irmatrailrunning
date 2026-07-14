@@ -13,7 +13,7 @@ try {
     // Consultar todos los alumnos con certificado médico cargado
     $stmt = $pdo->query("
         SELECT ap.id AS alumno_id, ap.certificado_medico_url, ap.certificado_medico_estado, 
-               ap.certificado_medico_comentario, u.dni,
+               ap.certificado_medico_comentario, ap.dni,
                u.nombre, u.apellido, u.email
         FROM alumno_perfil ap
         JOIN usuarios u ON ap.usuario_id = u.id

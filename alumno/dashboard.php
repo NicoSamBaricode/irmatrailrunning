@@ -14,7 +14,7 @@ require_once __DIR__ . '/../includes/navbar.php';
 
 // Obtener datos del perfil del alumno
 $stmt = $pdo->prepare("
-    SELECT ap.*, u.foto_perfil_url, u.dni,
+    SELECT ap.*, u.foto_perfil_url,
            ent.nombre AS ent_nombre, ent.apellido AS ent_apellido, ent.telefono AS ent_telefono
     FROM alumno_perfil ap
     JOIN usuarios u ON ap.usuario_id = u.id 

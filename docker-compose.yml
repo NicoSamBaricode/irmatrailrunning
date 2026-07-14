@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: irma_db_local
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: ib_trailrunning
+      MYSQL_USER: irma_user
+      MYSQL_PASSWORD: irma_password
+    volumes:
+      - db_data_local:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  web:
+    build: .
+    container_name: irma_web_local
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=db
+      - DB_DATABASE=ib_trailrunning
+      - DB_USERNAME=irma_user
+      - DB_PASSWORD=irma_password
+      # Agrega aquí otras variables si lo deseas:
+      # - GEMINI_API_KEY=tu_key_aqui
+      # - MP_ACCESS_TOKEN=tu_token_aqui
+    volumes:
+      - web_uploads_local:/var/www/html/uploads
+    depends_on:
+      - db
+
+volumes:
+  db_data_local:
+  web_uploads_local:

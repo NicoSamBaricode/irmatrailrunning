@@ -1,0 +1,48 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: irma_db_prod
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: prod_root_password_here # CAMBIAR POR SEGURIDAD
+      MYSQL_DATABASE: ib_trailrunning
+      MYSQL_USER: irma_user
+      MYSQL_PASSWORD: prod_password_here # CAMBIAR POR SEGURIDAD
+    volumes:
+      - db_data_prod:/var/lib/mysql
+
+  web:
+    build: .
+    container_name: irma_web_prod
+    restart: always
+    environment:
+      - DB_HOST=db
+      - DB_DATABASE=ib_trailrunning
+      - DB_USERNAME=irma_user
+      - DB_PASSWORD=prod_password_here # CAMBIAR POR SEGURIDAD
+      # - GEMINI_API_KEY=tu_key_de_produccion
+      # - MP_ACCESS_TOKEN=tu_token_de_produccion
+    volumes:
+      - web_uploads_prod:/var/www/html/uploads
+    depends_on:
+      - db
+    networks:
+      - default
+      - traefik-proxy
+    labels:
+      - "traefik.enable=true"
+      # Reemplaza 'tu-dominio.com' por el dominio real de tu aplicación en el VPS
+      - "traefik.http.routers.irmatrailrunning.rule=Host(`running.bari-code.com`)"
+      - "traefik.http.routers.irmatrailrunning.entrypoints=websecure"
+      - "traefik.http.routers.irmatrailrunning.tls=true"
+      - "traefik.http.routers.irmatrailrunning.tls.certresolver=letsencrypt"
+      - "traefik.http.services.irmatrailrunning.loadbalancer.server.port=80"
+
+volumes:
+  db_data_prod:
+  web_uploads_prod:
+
+networks:
+  default:
+  traefik-proxy:
+    external: true

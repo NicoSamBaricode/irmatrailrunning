@@ -16,7 +16,7 @@ $edad_filter = isset($_GET['edad_filter']) ? trim($_GET['edad_filter']) : '';
 
 // Armar consulta SQL con filtros
 $sql = "
-    SELECT u.id AS usuario_id, u.nombre, u.apellido, u.email, u.foto_perfil_url, u.dni, u.fecha_creacion,
+    SELECT u.id AS usuario_id, u.nombre, u.apellido, u.email, u.foto_perfil_url, ap.dni, u.fecha_creacion,
            ap.id AS alumno_id, ap.telefono, ap.fecha_nacimiento, 
            ap.plan_tipo, ap.nivel, ap.observaciones_medicas, ap.activo, ap.sexo,
            ap.ddjj_aceptada, ap.certificado_medico_estado, ap.certificado_medico_url,
@@ -40,7 +40,7 @@ $sql = "
 $params = [];
 
 if (!empty($search)) {
-    $sql .= " AND (u.nombre LIKE ? OR u.apellido LIKE ? OR u.email LIKE ? OR u.dni LIKE ?)";
+    $sql .= " AND (u.nombre LIKE ? OR u.apellido LIKE ? OR u.email LIKE ? OR ap.dni LIKE ?)";
     $search_param = "%$search%";
     $params = array_merge($params, [$search_param, $search_param, $search_param, $search_param]);
 }

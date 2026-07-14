@@ -15,6 +15,22 @@ try {
         echo "ℹ Error al modificar 'rol' en usuarios: " . $e->getMessage() . "<br>";
     }
 
+    // Agregar columna dni en usuarios (para entrenadores/admins y soporte general)
+    try {
+        $pdo->exec("ALTER TABLE usuarios ADD COLUMN dni VARCHAR(50) DEFAULT NULL");
+        echo "✔ Columna 'dni' añadida a 'usuarios'.<br>";
+    } catch (PDOException $e) {
+        echo "ℹ Columna 'dni' en 'usuarios' ya existe o no pudo ser agregada: " . $e->getMessage() . "<br>";
+    }
+
+    // Agregar columna debe_cambiar_password en usuarios
+    try {
+        $pdo->exec("ALTER TABLE usuarios ADD COLUMN debe_cambiar_password TINYINT(1) NOT NULL DEFAULT 0");
+        echo "✔ Columna 'debe_cambiar_password' añadida a 'usuarios'.<br>";
+    } catch (PDOException $e) {
+        echo "ℹ Columna 'debe_cambiar_password' en 'usuarios' ya existe o no pudo ser agregada: " . $e->getMessage() . "<br>";
+    }
+
     // 2. Agregar columna sexo en alumno_perfil
     try {
         $pdo->exec("ALTER TABLE alumno_perfil ADD COLUMN sexo ENUM('M', 'F') DEFAULT NULL");

@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             SELECT u.*, ap.activo, ap.ddjj_aceptada 
             FROM usuarios u 
             LEFT JOIN alumno_perfil ap ON u.id = ap.usuario_id 
-            WHERE u.email = ? OR u.dni = ?
+            WHERE u.email = ? OR ap.dni = ?
         ");
         $stmt->execute([$identifier, $identifier]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);

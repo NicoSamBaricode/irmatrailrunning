@@ -24,7 +24,7 @@ try {
 
 // Consulta base
 $sql = "
-    SELECT pr.*, ap.id AS alumno_id, u.dni, ap.activo, u.nombre, u.apellido
+    SELECT pr.*, ap.id AS alumno_id, ap.dni, ap.activo, u.nombre, u.apellido
     FROM pago_registro pr
     JOIN alumno_perfil ap ON pr.alumno_id = ap.id
     JOIN usuarios u ON ap.usuario_id = u.id
@@ -41,7 +41,7 @@ if (!empty($mes_filter)) {
     $params[] = $mes_filter;
 }
 if (!empty($buscar_filter)) {
-    $sql .= " AND (u.nombre LIKE ? OR u.apellido LIKE ? OR u.dni LIKE ?)";
+    $sql .= " AND (u.nombre LIKE ? OR u.apellido LIKE ? OR ap.dni LIKE ?)";
     $params[] = "%$buscar_filter%";
     $params[] = "%$buscar_filter%";
     $params[] = "%$buscar_filter%";

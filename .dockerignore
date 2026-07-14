@@ -1,0 +1,14 @@
+.git
+.gitignore
+.dockerignore
+docker-compose.yml
+Dockerfile
+.env
+uploads/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+scratch/
+Thumbs.db
+.DS_Store
