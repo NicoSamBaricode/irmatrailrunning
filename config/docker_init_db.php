@@ -63,6 +63,7 @@ foreach ($scripts as $script) {
 }
 
 echo "<h2>¡Inicialización completa de la Base de Datos!</h2>";
+echo '<p style="font-size: 1.1em; margin-bottom: 20px;">👉 <strong><a href="/config/docker_seed_db.php" style="background: #d16b5a; color: #fff; padding: 10px 15px; border-radius: 4px; display: inline-block;">Sembrar Datos de Prueba (Usuarios demo)</a></strong></p>';
 echo '<p><a href="/login.php">Ir al Login de la aplicación</a></p>';
 echo "</div>
 </body>
