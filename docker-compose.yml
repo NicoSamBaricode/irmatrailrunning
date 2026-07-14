@@ -1,37 +1,45 @@
 services:
   db:
     image: mysql:8.0
-    container_name: irma_db_local
+    container_name: irma_db_prod
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_PASSWORD: rootpassword2026 # CAMBIAR POR SEGURIDAD
       MYSQL_DATABASE: ib_trailrunning
       MYSQL_USER: irma_user
-      MYSQL_PASSWORD: irma_password
+      MYSQL_PASSWORD: baricode2026
     volumes:
-      - db_data_local:/var/lib/mysql
-    ports:
-      - "3306:3306"
+      - db_data_prod:/var/lib/mysql
 
   web:
     build: .
-    container_name: irma_web_local
+    container_name: irma_web_prod
     restart: always
-    ports:
-      - "8080:80"
     environment:
       - DB_HOST=db
       - DB_DATABASE=ib_trailrunning
       - DB_USERNAME=irma_user
-      - DB_PASSWORD=irma_password
-      # Agrega aquí otras variables si lo deseas:
-      # - GEMINI_API_KEY=tu_key_aqui
-      # - MP_ACCESS_TOKEN=tu_token_aqui
+      - DB_PASSWORD=baricode2026
     volumes:
-      - web_uploads_local:/var/www/html/uploads
+      - web_uploads_prod:/var/www/html/uploads
     depends_on:
       - db
+    networks:
+      - default
+      - traefik-proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.irmatrailrunning.rule=Host(`running.bari-code.com`)"
+      - "traefik.http.routers.irmatrailrunning.entrypoints=websecure"
+      - "traefik.http.routers.irmatrailrunning.tls=true"
+      - "traefik.http.routers.irmatrailrunning.tls.certresolver=letsencrypt"
+      - "traefik.http.services.irmatrailrunning.loadbalancer.server.port=80"
 
 volumes:
-  db_data_local:
-  web_uploads_local:
+  db_data_prod:
+  web_uploads_prod:
+
+networks:
+  default:
+  traefik-proxy:
+    external: true
