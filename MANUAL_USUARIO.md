@@ -22,6 +22,8 @@ Bienvenido al manual de uso de **Irma Trail Running**, una plataforma integral p
    - [Importación Masiva de Alumnos (CSV)](#importación-masiva-de-alumnos-csv)
    - [Revisión de Tiempos y Ritmos Reales de Strava](#revisión-de-tiempos-y-ritmos-reales-de-strava)
    - [Aprobación de Certificados Médicos](#aprobación-de-certificados-médicos)
+4. [Sistema de Notificaciones en Tiempo Real](#4-sistema-de-notificaciones-en-tiempo-real)
+5. [Cuentas de Prueba y Credenciales (Entorno de Desarrollo / Docker)](#5-cuentas-de-prueba-y-credenciales-entorno-de-desarrollo--docker)
 
 ---
 
@@ -165,4 +167,22 @@ Tanto alumnos como entrenadores disponen de un ícono de campana interactivo en 
 ### ¿Cuándo se generan notificaciones?
 1. **Entrenador a Alumno:** Cada vez que el entrenador carga un nuevo entrenamiento en tu calendario, modifica una rutina asignada, aplica una plantilla completa, o aprueba/rechaza tu Apto Médico cargado.
 2. **Alumno a Entrenador:** Cada vez que un alumno a tu cargo registra feedback de entrenamiento (tiempo, esfuerzo y comentarios), reporta una actividad extra/voluntaria, sube su apto médico para aprobación, o el webhook sincroniza automáticamente nuevas corridas de Strava.
+
+---
+
+## 5. Cuentas de Prueba y Credenciales (Entorno de Desarrollo / Docker)
+
+Para facilitar la verificación y el testing tanto en el entorno local como en producción tras sembrar la base de datos (seeder), se han preconfigurado las siguientes cuentas de demostración en el sistema:
+
+| Rol | Correo Electrónico (Email) | Contraseña | Propósito / Acceso |
+| :--- | :--- | :--- | :--- |
+| **Administrador** | `admin@ibtrailrunning.com` | `admin123` | Control total del sistema, visualización de auditoría y configuración global. |
+| **Entrenador Total** | `entrenador.total@ibtrailrunning.com` | `entrenador123` | Permisos completos de entrenador para asignar rutinas, ver métricas e importar alumnos. |
+| **Entrenador Intermedio** | `entrenador.medio@ibtrailrunning.com` | `entrenador123` | Acceso con permisos intermedios de edición y consulta. |
+| **Entrenador Limitado** | `entrenador.limitado@ibtrailrunning.com` | `entrenador123` | Vista y control restringido según roles. |
+| **Alumno** | `alumno@ibtrailrunning.com` | `alumno123` | Cuenta de alumno activa, con declaración jurada firmada y apto médico aprobado. |
+
+> [!NOTE]
+> Estas cuentas se crean de forma automática al presionar el botón **"Sembrar Datos de Prueba"** al final del script de inicialización `docker_init_db.php`, o accediendo directamente a la ruta `/config/docker_seed_db.php`.
+
 
